@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>LinkLog — 設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+
+    <header class="header">
+      <h1 class="title">
+        <span class="logo-mark">✦</span>
+        LinkLog 設定
+      </h1>
+      <p class="subtitle">APIキーとNotionデータベースの設定を行ってください</p>
+    </header>
+
+    <div class="card">
+      <h2 class="section-title">
+        <span class="section-icon">🤖</span>
+        Anthropic Claude API
+      </h2>
+      <div class="field">
+        <label class="label" for="anthropicKey">APIキー</label>
+        <div class="input-group">
+          <input type="password" id="anthropicKey" class="input" placeholder="sk-ant-...">
+          <button class="toggle-btn" data-target="anthropicKey">表示</button>
+        </div>
+        <p class="hint">
+          <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a>
+          で取得できます
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">
+        <span class="section-icon">📋</span>
+        Notion 設定
+      </h2>
+
+      <div class="field">
+        <label class="label" for="notionKey">インテグレーション トークン</label>
+        <div class="input-group">
+          <input type="password" id="notionKey" class="input" placeholder="secret_...">
+          <button class="toggle-btn" data-target="notionKey">表示</button>
+        </div>
+        <p class="hint">
+          <a href="https://www.notion.so/my-integrations" target="_blank">notion.so/my-integrations</a>
+          で新しいインテグレーションを作成してください
+        </p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="notionDbId">データベース ID</label>
+        <input type="text" id="notionDbId" class="input" placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx">
+        <p class="hint">
+          データベースページのURLに含まれる32文字のID
+          <code>notion.so/&lt;workspace&gt;/<strong>DATABASE_ID</strong>?v=...</code>
+        </p>
+      </div>
+
+      <!-- DB スキーマ説明 -->
+      <div class="schema-box">
+        <div class="schema-title">📌 Notionデータベースに必要なプロパティ</div>
+        <table class="schema-table">
+          <thead>
+            <tr>
+              <th>プロパティ名</th>
+              <th>タイプ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>タイトル</td><td>タイトル <span class="badge">自動生成</span></td></tr>
+            <tr><td>URL</td><td>URL</td></tr>
+            <tr><td>送り主</td><td>テキスト</td></tr>
+            <tr><td>受信日</td><td>日付</td></tr>
+            <tr><td>要約</td><td>テキスト</td></tr>
+            <tr><td>メモ</td><td>テキスト</td></tr>
+            <tr><td>既読</td><td>チェックボックス</td></tr>
+          </tbody>
+        </table>
+        <p class="schema-note">
+          ⚠️ データベースを作成後、「...」メニュー →「接続を追加」から
+          作成したインテグレーションを追加してください
+        </p>
+      </div>
+    </div>
+
+    <!-- 送り主リスト管理 -->
+    <div class="card">
+      <h2 class="section-title">
+        <span class="section-icon">👥</span>
+        送り主リスト
+      </h2>
+      <p class="field-desc">ポップアップで候補として表示されます</p>
+      <div id="friendsList" class="friends-list"></div>
+      <div class="add-friend">
+        <input type="text" id="newFriend" class="input" placeholder="名前を追加...">
+        <button class="add-btn" id="addFriendBtn">追加</button>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="save-btn" id="saveBtn">設定を保存</button>
+      <span class="saved-msg hidden" id="savedMsg">✓ 保存しました</span>
+    </div>
+
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

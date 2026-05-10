@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LinkLog</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="app">
+
+    <header class="header">
+      <div class="logo">
+        <span class="logo-mark">✦</span>
+        <span class="logo-text">LinkLog</span>
+      </div>
+      <button class="settings-btn" id="openOptions" title="設定">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="page-preview">
+      <div class="page-favicon" id="favicon"></div>
+      <div class="page-meta">
+        <div class="page-title" id="pageTitle">読み込み中...</div>
+        <div class="page-url" id="pageUrl">-</div>
+      </div>
+    </div>
+
+    <div class="form">
+
+      <div class="field">
+        <label class="label">
+          <span class="label-icon">👤</span>
+          送ってくれた人
+        </label>
+        <div id="friendSelectWrap" class="hidden">
+          <select id="friendSelect" class="input">
+            <option value="">選択してください</option>
+          </select>
+          <button class="new-friend-btn" id="showNewFriendInput">＋ 新しい人</button>
+        </div>
+        <div id="friendInputWrap">
+          <input type="text" id="friendInput" class="input" placeholder="友人の名前を入力" autocomplete="off">
+          <button class="new-friend-btn hidden" id="backToSelect">← 一覧に戻る</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label" for="date">
+          <span class="label-icon">📅</span>
+          受け取った日
+        </label>
+        <input type="date" id="date" class="input">
+      </div>
+
+      <div class="field">
+        <label class="label" for="memo">
+          <span class="label-icon">✏️</span>
+          メモ
+          <span class="optional">任意</span>
+        </label>
+        <textarea id="memo" class="input textarea" placeholder="後で読む理由、気になった点など..." rows="2"></textarea>
+      </div>
+
+    </div>
+
+    <button class="save-btn" id="saveBtn">
+      <span class="save-label" id="saveBtnLabel">Notionに保存 + AI要約</span>
+      <span class="save-spinner hidden" id="saveSpinner">
+        <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2.5">
+          <path
+            d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+        </svg>
+        処理中...
+      </span>
+    </button>
+
+    <div class="result hidden" id="result">
+      <div class="result-success" id="resultSuccess">
+        <div class="result-icon">✓</div>
+        <div class="result-title">保存しました！</div>
+        <div class="result-summary-label">AI要約：</div>
+        <div class="result-summary" id="resultSummary"></div>
+      </div>
+      <div class="result-error hidden" id="resultError">
+        <div class="result-icon error-icon">✕</div>
+        <div class="result-title">エラーが発生しました</div>
+        <div class="result-message" id="errorMessage"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
